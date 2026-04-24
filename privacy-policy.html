@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | AddressLabel</title>
+    <style>
+        :root {
+            --bg: #f6f9ff;
+            --panel: rgba(255, 255, 255, 0.95);
+            --ink: #1f2937;
+            --muted: #5f6774;
+            --brand: #2563eb;
+            --brand-deep: #1d4ed8;
+            --brand-soft: #eaf2ff;
+            --line: rgba(37, 99, 235, 0.14);
+            --shadow: 0 24px 60px rgba(37, 99, 235, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+            line-height: 1.7;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(37, 99, 235, 0.14), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(20, 184, 166, 0.14), transparent 30%),
+                linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            width: min(980px, calc(100% - 28px));
+            margin: 0 auto;
+            padding: 26px 0 44px;
+        }
+
+        .header {
+            padding: 26px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
+            color: white;
+            box-shadow: 0 20px 46px rgba(37, 99, 235, 0.24);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            color: white;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .header h1 {
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            line-height: 1;
+            letter-spacing: 0;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            font-size: 1.08rem;
+            max-width: 48rem;
+            opacity: 0.96;
+        }
+
+        .content {
+            margin-top: 22px;
+            padding: 34px;
+            border-radius: 8px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+        }
+
+        .effective-date {
+            padding: 16px 18px;
+            border-radius: 8px;
+            background: var(--brand-soft);
+            color: var(--brand-deep);
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .intro {
+            color: var(--muted);
+            font-size: 1.08rem;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            padding: 26px 0;
+            border-top: 1px solid rgba(37, 99, 235, 0.12);
+        }
+
+        .section:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .section h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.45rem;
+            margin-bottom: 14px;
+        }
+
+        .section-index {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--brand);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .section p {
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        ul {
+            list-style: none;
+            margin: 16px 0 6px;
+        }
+
+        li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+            color: var(--muted);
+        }
+
+        li:last-child {
+            border-bottom: none;
+        }
+
+        .callout {
+            padding: 18px 20px;
+            border-radius: 8px;
+            background: #f2f7ff;
+            border: 1px solid rgba(37, 99, 235, 0.15);
+            margin: 18px 0;
+        }
+
+        .callout strong {
+            display: block;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .contact-box {
+            margin-top: 16px;
+            padding: 20px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+        }
+
+        .contact-box a {
+            color: var(--brand-deep);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 24px 0 10px;
+        }
+
+        .footer a {
+            color: var(--brand-deep);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                width: min(100% - 18px, 980px);
+            }
+
+            .header,
+            .content {
+                padding: 22px;
+            }
+
+            .section h2 {
+                font-size: 1.28rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <a class="back-link" href="index.html">Back to Home</a>
+            <h1>Privacy Policy</h1>
+            <p>This policy explains how AddressLabel handles contact information, export files, backups, duplicate cleanup, and optional Apple-managed services on iPhone.</p>
+        </header>
+
+        <main class="content">
+            <div class="effective-date">Effective Date: April 24, 2026 | Last Updated: April 24, 2026</div>
+
+            <p class="intro">AddressLabel ("we", "our", or "us") is an iOS app for exporting contacts, choosing file formats, creating backups, and cleaning duplicate contacts. We designed the app to keep contact management simple and as private as practical.</p>
+
+            <section class="section">
+                <h2><span class="section-index">1</span>Contact Information You Access</h2>
+                <p>When you grant permission, AddressLabel may read contact names, phone numbers, email addresses, postal addresses, company fields, notes, and contact photos depending on what exists in your iOS Contacts app and which export options you choose.</p>
+                <div class="callout">
+                    <strong>Core principle</strong>
+                    AddressLabel is intended to process contact export, backup, and duplicate cleanup on your device rather than through our own remote server infrastructure.
+                </div>
+            </section>
+
+            <section class="section">
+                <h2><span class="section-index">2</span>Local Storage</h2>
+                <p>Export files, contact backups, duplicate scan results, and format preferences are primarily stored on your device. If you remove the app, this locally stored data may be deleted unless it is included in device backups managed by Apple.</p>
+            </section>
+
+            <section class="section">
+                <h2><span class="section-index">3</span>Contacts Permission</h2>
+                <p>AddressLabel requests access to Contacts only so you can export, back up, restore, inspect, or merge contact entries. You can deny or revoke Contacts permission at any time in iOS Settings. Some app features may be unavailable without this permission.</p>
+                <p>We do not operate a separate customer account system for AddressLabel.</p>
+            </section>
+
+            <section class="section">
+                <h2><span class="section-index">4</span>Exporting, Backup, and Sharing</h2>
+                <p>When you export contacts as CSV, Excel, vCard, or JSON, or when you create a backup file, the selected contact data is written into the file you explicitly generate. If you share or save that file through the iOS share sheet, the destination app, storage provider, or recipient may process it according to its own policies.</p>
+            </section>
+
+            <section class="section">
+                <h2><span class="section-index">5</span>What We Do Not Sell</h2>
+                <p>We do not sell your personal information. AddressLabel is not designed around advertising profiles, third-party data brokerage, social networking features, or public contact directories.</p>
+            </section>
+
+            <section class="section">
+                <h2><span class="section-index">6</span>Permissions</h2>
+                <p>The app only uses the system capabilities needed to read contacts, create files, manage backups, and share output after you choose to do so. Depending on your iOS configuration and the features you use, Apple may provide access to Contacts, local file storage, the share sheet, or iCloud-related services.</p>
+                <ul>
+                    <li><strong>Contacts:</strong> used to read contact details for export, backup, restore, and duplicate merging.</li>
+                    <li><strong>On-device storage:</strong> used to save export files, backup files, and app preferences.</li>
+                    <li><strong>Share sheet:</strong> used only when you choose to send, save, or open an exported file elsewhere.</li>
+                    <li><strong>Optional iCloud support:</strong> controlled through your Apple account and device settings.</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h2><span class="section-index">7</span>Data Retention and Deletion</h2>
+                <p>You can delete export files, backup files, and saved settings from within the app or through iOS file management where applicable. You may also remove the app from your device to delete locally stored app data, subject to any Apple-managed backups or sync settings you have enabled.</p>
+            </section>
+
+            <section class="section">
+                <h2><span class="section-index">8</span>Children's Privacy</h2>
+                <p>AddressLabel is a utility app and is not designed to collect personal information directly from children. We do not knowingly require account registration, community posting, or public profile creation.</p>
+            </section>
+
+            <section class="section">
+                <h2><span class="section-index">9</span>Policy Updates</h2>
+                <p>If the app's data handling changes, we will update this page and revise the effective date above. Material changes will be reflected in a future version of this policy.</p>
+            </section>
+
+            <section class="section">
+                <h2><span class="section-index">10</span>Contact</h2>
+                <p>If you have questions about this Privacy Policy or data handling in AddressLabel, contact us here:</p>
+                <div class="contact-box">
+                    <p><strong>Developer:</strong> JiaBao Dai</p>
+                    <p><strong>Email:</strong> <a href="mailto:298030287@qq.com">298030287@qq.com</a></p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 AddressLabel. <a href="index.html">Back to Home</a></p>
+        </footer>
+    </div>
+</body>
+</html>

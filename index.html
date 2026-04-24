@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AddressLabel | Contact Backup &amp; Export Utility</title>
+    <style>
+        :root {
+            --bg: #f6f9ff;
+            --surface: rgba(255, 255, 255, 0.92);
+            --surface-strong: #ffffff;
+            --ink: #1f2937;
+            --muted: #5b6473;
+            --line: rgba(37, 99, 235, 0.14);
+            --brand: #2563eb;
+            --brand-deep: #1d4ed8;
+            --brand-soft: #eaf2ff;
+            --shadow: 0 24px 60px rgba(37, 99, 235, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), transparent 32%),
+                radial-gradient(circle at bottom right, rgba(20, 184, 166, 0.18), transparent 30%),
+                linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
+            min-height: 100vh;
+        }
+
+        .page-shell {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 56px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 22px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 1.35rem;
+            box-shadow: 0 14px 26px rgba(37, 99, 235, 0.28);
+        }
+
+        .brand-copy h1 {
+            font-size: 1.35rem;
+            line-height: 1.1;
+        }
+
+        .brand-copy p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a,
+        .hero-actions a,
+        .cta a {
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: var(--ink);
+            padding: 10px 16px;
+            border-radius: 999px;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--brand-deep);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.9fr;
+            gap: 30px;
+            align-items: stretch;
+            margin-top: 28px;
+        }
+
+        .hero-copy,
+        .hero-panel,
+        .feature-card,
+        .cta,
+        .footer {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-copy {
+            padding: 52px 46px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border-radius: 999px;
+            background: var(--brand-soft);
+            color: var(--brand-deep);
+            font-size: 0.92rem;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .hero-copy h2 {
+            font-size: clamp(2.5rem, 4.8vw, 4.5rem);
+            line-height: 0.96;
+            letter-spacing: 0;
+            margin-bottom: 18px;
+        }
+
+        .hero-copy p {
+            color: var(--muted);
+            font-size: 1.16rem;
+            max-width: 42rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 22px;
+            border-radius: 999px;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .button-primary {
+            background: var(--brand);
+            color: #fff;
+            box-shadow: 0 16px 28px rgba(37, 99, 235, 0.28);
+        }
+
+        .button-primary:hover {
+            transform: translateY(-2px);
+            background: var(--brand-deep);
+        }
+
+        .button-secondary {
+            background: #fff;
+            color: var(--ink);
+        }
+
+        .button-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(51, 65, 85, 0.08);
+        }
+
+        .hero-panel {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .preview-card {
+            padding: 22px;
+            border-radius: 8px;
+            background: linear-gradient(180deg, #fff 0%, #f2f7ff 100%);
+            border: 1px solid rgba(37, 99, 235, 0.14);
+        }
+
+        .preview-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .preview-layout {
+            display: grid;
+            gap: 14px;
+        }
+
+        .label-chip {
+            padding: 16px 18px;
+            border-radius: 8px;
+            background: #fff;
+            border: 1px solid rgba(37, 99, 235, 0.12);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.08);
+        }
+
+        .label-chip strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .label-chip span {
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        .panel-points {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .panel-point {
+            padding: 14px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            font-size: 0.96rem;
+            color: var(--muted);
+        }
+
+        .panel-point strong {
+            display: block;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin: 28px 0;
+        }
+
+        .stat-card {
+            padding: 24px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid var(--line);
+            box-shadow: 0 16px 36px rgba(37, 99, 235, 0.08);
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 1.8rem;
+            color: var(--brand-deep);
+            margin-bottom: 10px;
+        }
+
+        .stat-card span {
+            color: var(--muted);
+        }
+
+        .section-title {
+            margin: 30px 0 18px;
+        }
+
+        .section-title h3 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            max-width: 44rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .feature-card {
+            padding: 28px;
+            background: var(--surface-strong);
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            font-size: 1.4rem;
+            border-radius: 8px;
+            background: var(--brand-soft);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h4 {
+            font-size: 1.28rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+        }
+
+        .cta {
+            margin-top: 30px;
+            padding: 34px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cta-copy h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .cta-copy p {
+            color: var(--muted);
+            max-width: 42rem;
+        }
+
+        .footer {
+            margin-top: 28px;
+            padding: 24px 28px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer p {
+            color: var(--muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--brand-deep);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 980px) {
+            .hero,
+            .cta {
+                grid-template-columns: 1fr;
+                display: block;
+            }
+
+            .hero-panel {
+                margin-top: 18px;
+            }
+
+            .stats,
+            .feature-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page-shell {
+                width: min(100% - 20px, 1180px);
+            }
+
+            .topbar,
+            .footer {
+                padding: 18px;
+            }
+
+            .hero-copy,
+            .hero-panel,
+            .feature-card,
+            .cta {
+                padding: 22px;
+            }
+
+            .stats,
+            .feature-grid,
+            .panel-points {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-copy h2 {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-badge">AL</div>
+                <div class="brand-copy">
+                    <h1>AddressLabel</h1>
+                    <p>Contacts export, backup, and cleanup on iPhone</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="apple-review-support.html">App Support</a>
+                <a class="nav-link" href="privacy-policy.html">Privacy Policy</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="eyebrow">Built for clean contact management</div>
+                <h2>Export, back up, and clean contacts without desktop tools.</h2>
+                <p>AddressLabel helps you manage iPhone contacts in a practical workflow. Export all contacts, choose CSV, Excel, vCard, or JSON, create secure backups, find duplicate entries, and share clean contact files only when you decide.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="apple-review-support.html">View App Support</a>
+                    <a class="button button-secondary" href="privacy-policy.html">Read Privacy Policy</a>
+                </div>
+            </div>
+
+            <aside class="hero-panel">
+                <div class="preview-card">
+                    <div class="preview-top">
+                        <span>Export preview</span>
+                        <span>iPhone workflow</span>
+                    </div>
+                    <div class="preview-layout">
+                        <div class="label-chip">
+                            <strong>1,178 Contacts</strong>
+                            <span>Names, phone numbers, emails, addresses, and optional photos ready for export.</span>
+                        </div>
+                        <div class="label-chip">
+                            <strong>CSV / Excel / vCard / JSON</strong>
+                            <span>Pick the right format for spreadsheets, migration, backup, or sharing.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-points">
+                    <div class="panel-point">
+                        <strong>Export Contacts</strong>
+                        Save a complete contact file in seconds.
+                    </div>
+                    <div class="panel-point">
+                        <strong>Choose Formats</strong>
+                        Use CSV, Excel, vCard, or JSON output.
+                    </div>
+                    <div class="panel-point">
+                        <strong>Backup Securely</strong>
+                        Keep restorable contact backups on your device.
+                    </div>
+                    <div class="panel-point">
+                        <strong>Merge Duplicates</strong>
+                        Find repeated contacts and clean the address book.
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <strong>Fast</strong>
+                <span>Export large contact lists through a streamlined mobile flow.</span>
+            </div>
+            <div class="stat-card">
+                <strong>Private</strong>
+                <span>Your contact data is handled on device and through Apple services you choose.</span>
+            </div>
+            <div class="stat-card">
+                <strong>Flexible</strong>
+                <span>Choose formats and export options for different destinations.</span>
+            </div>
+            <div class="stat-card">
+                <strong>Ready</strong>
+                <span>Review export settings before creating or sharing contact files.</span>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-title">
+                <h3>What AddressLabel does</h3>
+                <p>The app is focused on one practical job: helping users export, back up, and clean iPhone contacts without extra setup, accounts, or a desktop workflow.</p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <div class="feature-icon">01</div>
+                    <h4>Export Contacts</h4>
+                    <p>Create a clean export of all contacts or selected contact data from your iPhone.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">02</div>
+                    <h4>Choose Formats</h4>
+                    <p>Export to CSV, Excel, vCard, or JSON depending on your backup, migration, or spreadsheet needs.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">03</div>
+                    <h4>Backup Securely</h4>
+                    <p>Create contact backups that can be restored or saved through the storage location you choose.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">04</div>
+                    <h4>Merge Duplicates</h4>
+                    <p>Identify repeated contact entries and combine them to keep your address book tidy.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">05</div>
+                    <h4>Review Options</h4>
+                    <p>Control whether exports include photos, incomplete contacts, duplicates, or cleaned phone numbers.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">06</div>
+                    <h4>Export Easily</h4>
+                    <p>Share or save the finished file through the iOS share sheet only after you explicitly start export.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="cta-copy">
+                <h3>Made for practical contact maintenance.</h3>
+                <p>AddressLabel is built for people who want a lightweight mobile tool for contact export, backup, duplicate cleanup, and dependable file output.</p>
+            </div>
+            <a class="button button-primary" href="apple-review-support.html">Open Review Support</a>
+        </section>
+
+        <footer class="footer">
+            <div>
+                <h4>AddressLabel</h4>
+                <p>&copy; 2026 AddressLabel. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <a href="apple-review-support.html">Support</a>
+                <a href="privacy-policy.html">Privacy</a>
+                <a href="mailto:298030287@qq.com">298030287@qq.com</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
